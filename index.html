@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DestapaYA | Urgencias 24/7 CDMX y Estado de México - Agua que fluye, problema que huye</title>
+    <!-- Tailwind CSS para el diseño responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes de Google (Poppins para títulos y Lato para textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Iconos de FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        // Configuración personalizada de temas de Tailwind
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandBlue: {
+                            DEFAULT: '#0052CC',
+                            dark: '#003366',
+                            light: '#E6F0FF'
+                        },
+                        brandOrange: {
+                            DEFAULT: '#FF7A00',
+                            dark: '#D86500'
+                        },
+                        brandGreen: '#25D366'
+                    },
+                    fontFamily: {
+                        sans: ['Lato', 'sans-serif'],
+                        display: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .font-display { font-family: 'Poppins', sans-serif; }
+        html { scroll-behavior: smooth; }
+        /* Animación de flotado para elementos interactivos */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans" onload="runDiagnostic()">
+
+    <!-- ENCABEZADO / NAVEGACIÓN -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logotipo principal -->
+            <a href="#" class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-2xl tracking-tight text-brandBlue">
+                    Destapa<span class="text-brandOrange">YA</span>
+                </span>
+                <i class="fa-solid fa-droplet text-brandOrange animate-bounce text-xl"></i>
+            </a>
+
+            <!-- Eslogan visible solo en pantallas grandes -->
+            <span class="hidden md:inline-block font-display italic text-sm text-slate-500">
+                "Agua que fluye, problema que huye"
+            </span>
+
+            <!-- Botón de llamada directa de emergencia -->
+            <a href="tel:5531015248" class="inline-flex items-center gap-2 bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-2.5 px-5 rounded-full transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 text-sm md:text-base">
+                <i class="fa-solid fa-phone"></i>
+                <span>Llamar al 55 3101 5248</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- SECCIÓN HERO (PORTADA PRINCIPAL) -->
+    <section class="relative bg-gradient-to-br from-brandBlue-dark via-brandBlue to-blue-900 text-white overflow-hidden py-16 lg:py-24">
+        <!-- Elemento de fondo abstracto que asemeja agua fluyendo -->
+        <div class="absolute inset-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0,50 Q25,70 50,50 T100,50 L100,100 L0,100 Z" fill="currentColor"></path>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Textos e Invitaciones a la Acción (Izquierda) -->
+                <div class="text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-brandOrange/20 border border-brandOrange/30 text-brandOrange px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold tracking-wider uppercase font-display">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brandOrange animate-ping"></span>
+                        Servicio de Emergencia 24 Horas
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-tight">
+                        ¿Tuberías tapadas? <br class="hidden sm:inline">Lo solucionamos <span class="text-brandOrange underline decoration-wavy decoration-white/30">HOY</span> mismo.
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl text-blue-100 max-w-xl mx-auto lg:mx-0">
+                        Servicio profesional de destapacaños rápido, limpio y garantizado en <span class="font-bold text-white">CDMX y Estado de México</span>. ¡Sin romper pisos ni paredes!
+                    </p>
+
+                    <!-- Botones de Acción Inmediata -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-4">
+                        <a href="tel:5531015248" class="flex items-center justify-center gap-3 bg-brandOrange hover:bg-brandOrange-dark text-white font-extrabold text-xl py-4 px-8 rounded-2xl transition-all shadow-lg hover:shadow-brandOrange/50 transform hover:-translate-y-1">
+                            <i class="fa-solid fa-phone-volume text-2xl animate-pulse"></i>
+                            Llamar Urgente (55 3101 5248)
+                        </a>
+                        <a href="https://wa.me/525531015248?text=Hola%20DestapaYA,%20necesito%20un%20servicio%20de%20destapacaños%20urgente" target="_blank" class="flex items-center justify-center gap-3 bg-brandGreen hover:bg-emerald-600 text-white font-extrabold text-xl py-4 px-8 rounded-2xl transition-all shadow-lg hover:shadow-emerald-500/50 transform hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-2xl"></i>
+                            Escribir por WhatsApp
+                        </a>
+                    </div>
+
+                    <!-- Indicadores clave de confianza -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/10 max-w-md mx-auto lg:mx-0">
+                        <div class="text-center lg:text-left">
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-brandOrange">45 min</p>
+                            <p class="text-xs text-blue-200">Llegada CDMX/Edomex</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-brandOrange">100%</p>
+                            <p class="text-xs text-blue-200">Trabajo Garantizado</p>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <p class="font-display font-bold text-2xl sm:text-3xl text-brandOrange">24/7</p>
+                            <p class="text-xs text-blue-200">Disponibilidad Total</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formulario Rápido de Emergencia (Derecha) -->
+                <div class="bg-white rounded-3xl p-6 sm:p-8 text-slate-800 shadow-2xl relative">
+                    <div class="absolute -top-4 -right-4 bg-brandOrange text-white text-xs font-bold py-1.5 px-3 rounded-lg rotate-12 uppercase tracking-wider shadow-md">
+                        ¡Presupuesto Gratis!
+                    </div>
+                    
+                    <h3 class="font-display font-bold text-2xl text-brandBlue-dark mb-2 text-center lg:text-left">
+                        ¿Qué problema tienes hoy?
+                    </h3>
+                    <p class="text-slate-500 text-sm mb-6 text-center lg:text-left">Selecciona una opción para enviarte un presupuesto personalizado por WhatsApp de inmediato.</p>
+                    
+                    <form id="emergency-form" onsubmit="sendWhatsAppQuote(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">1. Lugar del taponamiento</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:border-brandBlue hover:bg-blue-50/50 transition-all select-none">
+                                    <input type="radio" name="issue_type" value="Fregadero / Tarja de cocina" class="sr-only" required>
+                                    <i class="fa-solid fa-sink text-xl text-slate-400 mb-1"></i>
+                                    <span class="text-xs font-semibold">Cocina</span>
+                                </label>
+                                <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:border-brandBlue hover:bg-blue-50/50 transition-all select-none">
+                                    <input type="radio" name="issue_type" value="Inodoro / W.C. tapado" class="sr-only">
+                                    <i class="fa-solid fa-toilet text-xl text-slate-400 mb-1"></i>
+                                    <span class="text-xs font-semibold">Baño (W.C.)</span>
+                                </label>
+                                <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:border-brandBlue hover:bg-blue-50/50 transition-all select-none">
+                                    <input type="radio" name="issue_type" value="Drenaje principal / Registro tapado" class="sr-only">
+                                    <i class="fa-solid fa-road text-xl text-slate-400 mb-1"></i>
+                                    <span class="text-xs font-semibold">Drenaje Principal</span>
+                                </label>
+                                <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center justify-center cursor-pointer hover:border-brandBlue hover:bg-blue-50/50 transition-all select-none">
+                                    <input type="radio" name="issue_type" value="Otro problema de plomería" class="sr-only">
+                                    <i class="fa-solid fa-faucet text-xl text-slate-400 mb-1"></i>
+                                    <span class="text-xs font-semibold">Otro problema</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">2. Tu Nombre</label>
+                            <input type="text" id="quote-name" placeholder="Ej. Juan Pérez" required class="w-full border-2 border-slate-200 rounded-xl py-3 px-4 focus:border-brandBlue focus:outline-none transition-all text-sm">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">3. Tu Dirección / Municipio o Alcaldía</label>
+                            <input type="text" id="quote-location" placeholder="Ej. Ecatepec, Naucalpan, Iztapalapa" required class="w-full border-2 border-slate-200 rounded-xl py-3 px-4 focus:border-brandBlue focus:outline-none transition-all text-sm">
+                        </div>
+
+                        <button type="submit" class="w-full bg-brandGreen hover:bg-emerald-600 text-white font-bold py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            Solicitar Presupuesto por WhatsApp
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- BARRA DE COMPROMISO Y GARANTÍA -->
+    <div class="bg-brandBlue-dark text-white py-4 border-t border-blue-500/20">
+        <div class="max-w-7xl mx-auto px-4 text-center text-sm sm:text-base font-semibold tracking-wide">
+             <span class="text-brandOrange font-bold">¡La gran garantía de DestapaYA!</span> Si no logramos destapar tu tubería, ¡no pagas absolutamente nada!
+        </div>
+    </div>
+
+    <!-- SECCIÓN DE SERVICIOS -->
+    <section id="servicios" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandBlue-dark mb-4">
+                Nuestros Servicios de Plomería y Destape
+            </h2>
+            <p class="text-lg text-slate-600">
+                Utilizamos maquinaria eléctrica rotativa y de alta presión que limpia por completo tus tuberías sin causar daños en la instalación.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Servicio 1 -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all group hover:-translate-y-1">
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brandBlue transition-all">
+                    <i class="fa-solid fa-toilet text-2xl text-brandBlue group-hover:text-white transition-all"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-brandBlue-dark mb-3">Destape de Inodoros (W.C.)</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Eliminamos obstrucciones de papel, sarro acumulado, objetos caídos por accidente o cualquier bloqueo pesado usando sondas industriales flexibles.
+                </p>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all group hover:-translate-y-1">
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb
+            <!-- Servicio 2 -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all group hover:-translate-y-1">
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brandBlue transition-all">
+                    <i class="fa-solid fa-sink text-2xl text-brandBlue group-hover:text-white transition-all"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-brandBlue-dark mb-3">Tarjas y Fregaderos</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    La acumulación de grasa es el peor enemigo de tu cocina. Limpiamos por completo la trampa y toda la línea de desagüe hasta dejarla fluyendo perfectamente.
+                </p>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="bg-white rounded-2xl p-8 shadow-sm hover:shadow-md border border-slate-100 transition-all group hover:-translate-y-1">
+                <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-brandBlue transition-all">
+                    <i class="fa-solid fa-circle-nodes text-2xl text-brandBlue group-hover:text-white transition-all"></i>
+                </div>
+                <h3 class="font-display font-bold text-xl text-brandBlue-dark mb-3">Drenaje Principal y Registros</h3>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    Destapamos y desazolvamos las bajadas pluviales y registros principales de hogares, locales comerciales y oficinas en toda la CDMX y Edomex.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIAGNÓSTICO DE TUBERÍA INTERACTIVO -->
+    <section class="py-16 bg-brandBlue-light">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 shadow-xl">
+                <div class="text-center max-w-xl mx-auto mb-8">
+                    <span class="text-xs font-bold text-brandBlue uppercase tracking-wider">Tranquilidad para ti</span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-brandBlue-dark mt-1">Diagnóstico de Tubería en Línea</h2>
+                    <p class="text-slate-500 text-sm mt-2">Identifica la gravedad del taponamiento y el equipo sugerido en pocos segundos.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">¿Qué tubería está afectada?</label>
+                            <select id="diag-pipe" onchange="runDiagnostic()" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl py-3 px-4 focus:border-brandBlue focus:bg-white focus:outline-none transition-all text-sm">
+                                <option value="fregadero">Fregadero / Tarja de Cocina</option>
+                                <option value="wc">Inodoro / W.C.</option>
+                                <option value="lavabo">Lavabo / Regadera de Baño</option>
+                                <option value="drenaje">Drenaje General / Registro</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">¿Cuál es el síntoma principal?</label>
+                            <select id="diag-symptom" onchange="runDiagnostic()" class="w-full bg-slate-50 border-2 border-slate-200 rounded-xl py-3 px-4 focus:border-brandBlue focus:bg-white focus:outline-none transition-all text-sm">
+                                <option value="lento">El agua se va muy lento</option>
+                                <option value="tapado">Totalmente bloqueado (se desborda el agua)</option>
+                                <option value="olor">Huele mal y regresa agua sucia</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="diag-emergency" onchange="runDiagnostic()" class="w-5 h-5 rounded border-slate-300 text-brandBlue focus:ring-brandBlue cursor-pointer">
+                            <label for="diag-emergency" class="text-sm font-semibold text-slate-700 cursor-pointer select-none">
+                                ¿Es una emergencia activa? <span class="text-xs text-brandOrange font-bold">(Inundación en curso)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-2xl p-6 text-center border border-slate-100 flex flex-col justify-center h-full">
+                        <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Gravedad Detectada</span>
+                        <div class="my-4">
+                            <span id="diagnostic-severity" class="text-3xl font-display font-black text-brandOrange">ALTA</span>
+                        </div>
+                        <div class="mb-4 text-sm text-slate-600">
+                            <p class="font-bold">Método de solución sugerido:</p>
+                            <p id="diagnostic-method" class="text-brandBlue font-extrabold text-base">Sonda Rotativa Eléctrica Profesional</p>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-6">La visita técnica de inspección y el diagnóstico presencial no tienen ningún costo si se contrata el servicio.</p>
+                        
+                        <button onclick="sendDiagnosticWhatsApp()" class="w-full bg-brandOrange hover:bg-brandOrange-dark text-white font-bold py-3.5 px-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            Solicitar Visita y Revisión Física Gratis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VENTAJAS Y DIFERENCIADORES -->
+    <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-xs font-bold text-brandOrange uppercase tracking-wider">Higiene y Tecnología</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandBlue-dark">
+                    Destapes sumamente limpios, sin maltratar tu instalación
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    Sabemos que una inundación ya es un dolor de cabeza suficiente. Por eso, nuestro equipo técnico no utiliza ácidos corrosivos peligrosos que desgastan el PVC o metal, ni rompe tus azulejos para encontrar el tapón. Trabajamos de manera rápida, segura y pulcra.
+                </p>
+
+                <ul class="space-y-3">
+                    <li class="flex items-center gap-3 text-slate-700 font-semibold">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        Sondas eléctricas de diferentes grosores para cada tipo de tubo.
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-semibold">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        Técnicos de confianza, plenamente identificados y con uniforme.
+                    </li>
+                    <li class="flex items-center gap-3 text-slate-700 font-semibold">
+                        <i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>
+                        Atención inmediata en toda la CDMX y municipios del Estado de México.
+                    </li>
+                </ul>
+
+                <div class="pt-4">
+                    <a href="tel:5531015248" class="inline-flex items-center gap-2 bg-brandBlue hover:bg-brandBlue-dark text-white font-bold py-3.5 px-8 rounded-xl transition-all shadow-md">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        Garantizar Mi Servicio Hoy
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brandBlue to-emerald-400 rounded-3xl transform rotate-3 scale-95 opacity-10"></div>
+                <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&q=80&w=600" alt="Tuberías limpias" class="rounded-3xl shadow-xl w-full object-cover h-[350px] relative z-10">
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS REALES -->
+    <section class="bg-slate-100 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-brandBlue-dark">
+                    Clientes Satisfechos en la Región
+                </h2>
+                <p class="text-slate-500 mt-2">La rapidez y la honestidad son nuestra mejor carta de recomendación.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm">
+                        "Llamé a las 11 de la noche porque el baño de visitas se desbordó. Llegaron rapidísimo a Naucalpan con todo el equipo necesario y en media hora quedó solucionado. Muy profesionales y atentos."
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-brandBlue-light text-brandBlue rounded-full flex items-center justify-center font-bold"> AM </div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Alejandra Martínez</p>
+                            <p class="text-xs text-slate-400">Servicio Residencial (Edomex)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm">
+                        "En mi restaurante en la Roma Norte tuvimos un problema severo de grasa acumulada en la tarja de cocina justo en el turno de comida. Vinieron de inmediato con equipo de presión. Nos salvaron el día de ventas."
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-brandBlue-light text-brandBlue rounded-full flex items-center justify-center font-bold"> RC </div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Ricardo Cortés</p>
+                            <p class="text-xs text-slate-400">Restaurante El Portal (CDMX)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-between">
+                    <p class="text-slate-600 italic text-sm">
+                        "Cumplen perfectamente con lo de no romper nada. El técnico usó una sonda muy flexible que dejó todo limpio sin rayar la taza del baño. Me dieron un trato transparente y honesto desde el primer contacto."
+                    </p>
+                    <div class="flex items-center gap-3 mt-6 pt-6 border-t border-slate-100">
+                        <div class="w-10 h-10 bg-brandBlue-light text-brandBlue rounded-full flex items-center justify-center font-bold"> FG </div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Fernando Gómez</p>
+                            <p class="text-xs text-slate-400">Servicio Residencial (Coyoacán)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA / CONTACTO FINAL -->
+    <footer class="bg-brandBlue-dark text-white pt-16 pb-24 lg:pb-16 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-12 border-b border-white/10 pb-12">
+            <div class="space-y-4">
+                <span class="font-display font-extrabold text-3xl tracking-tight text-white">
+                    Destapa<span class="text-brandOrange">YA</span>
+                </span>
+                <p class="text-blue-100 text-sm max-w-sm">
+                    Servicio técnico profesional de destape de cañerías, drenajes residenciales y comerciales. Rapidez, honestidad y pulcritud garantizadas las 24 horas.
+                </p>
+                <p class="text-brandOrange italic text-sm font-display font-bold"> "Agua que fluye, problema que huye" </p>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-display font-bold text-lg text-white">Zonas de Cobertura</h4>
+                <ul class="text-blue-100 text-sm space-y-2">
+                    <li><i class="fa-solid fa-location-dot text-brandOrange mr-2"></i> <strong>Ciudad de México:</strong> Todas las alcaldías</li>
+                    <li><i class="fa-solid fa-location-dot text-brandOrange mr-2"></i> <strong>Estado de México:</strong> Naucalpan, Tlalnepantla, Huixquilucan, Atizapán, Ecatepec, Nezahualcóyotl, Chalco, etc.</li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-display font-bold text-lg text-white">Emergencias las 24 Horas</h4>
+                <p class="text-blue-100 text-sm"> ¿Se está inundando tu hogar o negocio? Atendemos llamadas urgentes incluso en la madrugada. </p>
+                <div class="space-y-2">
+                    <a href="tel:5531015248" class="block font-display font-extrabold text-2xl text-brandOrange hover:underline">
+                        <i class="fa-solid fa-phone mr-2"></i> 55 3101 5248
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200">
+            <p>© 2026 DestapaYA. Todos los derechos reservados.</p>
+        </div>
+
+        <!-- BARRA FLOTANTE FIJA PARA MÓVILES -->
+        <div class="fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 shadow-xl p-3 flex sm:hidden gap-3">
+            <a href="tel:5531015248" class="flex-1 bg-brandOrange hover:bg-brandOrange-dark text-white font-extrabold py-3.5 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-solid fa-phone-volume text-lg animate-pulse"></i> Llamar Urgente
+            </a>
+            <a href="https://wa.me/525531015248?text=Hola%20DestapaYA,%20necesito%20un%20servicio%20de%20destapacaños%20urgente" target="_blank" class="flex-1 bg-brandGreen hover:bg-emerald-600 text-white font-extrabold py-3.5 px-4 rounded-xl text-center flex items-center justify-center gap-2 shadow-md">
+                <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp
+            </a>
+        </div>
+    </footer>
+
+    <!-- MODAL AMIGABLE DE MENSAJE PREPARADO -->
+    <div id="success-modal" class="fixed inset-0 z-50 overflow-y-auto hidden">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true">
+                <div class="absolute inset-0 bg-slate-900 opacity-70"></div>
+            </div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-3xl text-left overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full p-8 text-center">
+                <div class="w-16 h-16 bg-emerald-50 text-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fa-solid fa-circle-check text-4xl"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-2xl text-slate-800 mb-2">¡Mensaje listo!</h3>
+                <p class="text-slate-500 text-sm mb-6">Estamos abriendo tu aplicación de WhatsApp para conectarte directo con nuestro especialista y enviarle todos tus datos de diagnóstico.</p>
+                <button onclick="closeSuccessModal()" class="w-full bg-brandBlue hover:bg-brandBlue-dark text-white font-bold py-3.5 rounded-xl transition-all shadow-md"> Entendido </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LÓGICA DE PROGRAMACIÓN -->
+    <script>
+        function runDiagnostic() {
+            const pipe = document.getElementById('diag-pipe').value;
+            const symptom = document.getElementById('diag-symptom').value;
+            const isEmergency = document.getElementById('diag-emergency').checked;
+
+            let severity = "ALTA";
+            let method = "Sonda Rotativa Eléctrica Profesional";
+
+            if (symptom === 'lento') {
+                severity = "MEDIA";
+                method = "Inspección Visual + Limpieza Rotativa Leve";
+            } else if (symptom === 'tapado' || isEmergency) {
+                severity = "CRÍTICA / INMEDIATA";
+                method = "Sonda Eléctrica Industrial de Alto Torque";
+            } else if (symptom === 'olor') {
+                severity = "ALTA";
+                method = "Sonda Rotativa + Lavado y Desinfección de Línea";
+            }
+
+            if (pipe === 'drenaje') { method += " + Limpieza de Registro Principal"; }
+
+            document.getElementById('diagnostic-severity').innerText = severity;
+            document.getElementById('diagnostic-method').innerText = method;
+
+            const severityEl = document.getElementById('diagnostic-severity');
+            if (severity.includes("CRÍTICA")) {
+                severityEl.className = "text-3xl font-display font-black text-rose-600 animate-pulse";
+            } else if (severity === "MEDIA") {
+                severityEl.className = "text-3xl font-display font-black text-amber-500";
+            } else {
+                severityEl.className = "text-3xl font-display font-black text-brandOrange";
+            }
+        }
+
+        function sendDiagnosticWhatsApp() {
+            const pipe = document.getElementById('diag-pipe').value;
+            const symptom = document.getElementById('diag-symptom').value;
+            const isEmergency = document.getElementById('diag-emergency').checked;
+
+            const pipeNames = { fregadero: "Fregadero / Tarja de Cocina", wc: "Inodoro / W.C.", lavabo: "Lavabo / Regadera", drenaje: "Drenaje General / Registro" };
+            const symptomNames = { lento: "El agua baja muy lento", tapado: "Totalmente bloqueado (se desborda)", olor: "Huele mal y regresa agua sucia" };
+
+            const message = `Hola DestapaYA, acabo de realizar el diagnóstico en línea de mi tubería:\n\n*Tubería afectada:* ${pipeNames[pipe]}\n*Síntoma principal:* ${symptomNames[symptom]}\n*Urgencia extrema:* ${isEmergency ? "SÍ" : "No"}\n\n¿Me pueden agendar una visita técnica para revisión física sin costo hoy mismo?`;
+            document.getElementById('success-modal').classList.remove('hidden');
+            setTimeout(() => { window.open(`https://wa.me/525531015248?text=${encodeURIComponent(message)}`, '_blank'); }, 1200);
+        }
+
+        function sendWhatsAppQuote(event) {
+            event.preventDefault();
+            const issue = document.querySelector('input[name="issue_type"]:checked').value;
+            const name = document.getElementById('quote-name').value;
+            const location = document.getElementById('quote-location').value;
+
+            const message = `Hola DestapaYA, requiero un servicio urgente de destapacaños.\n\n*Nombre:* ${name}\n*Problema:* ${issue}\n*Ubicación:* ${location}\n\n¿Me pueden atender hoy mismo?`;
+            document.getElementById('success-modal').classList.remove('hidden');
+            setTimeout(() => { window.open(`https://wa.me/525531015248?text=${encodeURIComponent(message)}`, '_blank'); }, 1200);
+        }
+
+        function closeSuccessModal() { document.getElementById('success-modal').classList.add('hidden'); document.getElementById('emergency-form').reset(); }
+    </script>
+</body>
+</html>
